@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <title>mon site de rêve</title>
+    <meta charset="utf-8" />
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f7f2f8;
+        }
+
+        #entete-de-page {
+            background-color: #ffb6d9;
+            padding: 20px;
+            text-align: center;
+        }
+
+        #entete-de-page p {
+            margin: 0;
+            font-size: 2em;
+            color: white;
+            font-weight: bold;
+        }
+
+        /* --- MENU EN ONGLET --- */
+        #bloc-menu {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: white;
+        }
+
+        #bloc-menu th {
+            padding: 15px;
+            background-color: #ffe3f1;
+            cursor: pointer;
+        }
+
+        #bloc-menu a {
+            text-decoration: none;
+            color: #d63384;
+            font-weight: bold;
+        }
+
+        #bloc-menu th:hover {
+            background-color: #ffcae6;
+        }
+
+        /* Onglet actif */
+        .active {
+            background-color: #ff9fce !important;
+        }
+
+        /* --- CONTENU --- */
+        #contenu {
+            background-color: white;
+            margin: 20px auto;
+            padding: 20px;
+            width: 80%;
+            border-radius: 10px;
+        }
+
+        h1, h2 {
+            color: #d63384;
+        }
+
+        .section {
+            display: none;
+        }
+
+        .visible {
+            display: block;
+        }
+
+        .marque {
+            background-color: #ffe3f1;
+            padding: 10px;
+            border-radius: 8px;
+            margin: 10px 0;
+        }
+    </style>
+
+    <script>
+        function afficherSection(id, onglet) {
+            // cacher toutes les sections
+            document.querySelectorAll('.section').forEach(sec => sec.classList.remove('visible'));
+
+            // afficher la bonne section
+            document.getElementById(id).classList.add('visible');
+
+            // retirer l'état actif des onglets
+            document.querySelectorAll('#bloc-menu th').forEach(th => th.classList.remove('active'));
+
+            // activer l'onglet cliqué
+            onglet.classList.add('active');
+        }
+    </script>
+
+</head>
+
+<body>
+
+    <div id="entete-de-page">
+        <p>mon site de rêve</p>
+    </div>
+	<table id="bloc-menu" border="1">
+	<tr>
+		<th><a href="index.html"> Accueil </a></th>
+		<th><a href="productions.html">Productions scolaires</a></th>
+		<th><a href="passions.html">mes passions</a></th>
+		<th><a href="videos.html">mes videos</a></th>
+		<th><a href="site.html">mon site de reve</a></th>
+		
+	</tr>
+	</table> <br/> 
+
+    <!-- MENU EN ONGLET -->
+    <table id="bloc-menu" border="1">
+        <tr>
+            <th onclick="afficherSection('accueil', this)" class="active"><a href="#">Accueil</a></th>
+            <th onclick="afficherSection('defiles', this)"><a href="#">Défilés récents</a></th>
+            <th onclick="afficherSection('actus', this)"><a href="#">Actus collaboration 2026 </a></th>
+            <th onclick="afficherSection('tendances', this)"><a href="#">Tendances 2026</a></th>
+            <th onclick="afficherSection('marques', this)"><a href="#">Marques coup de cœur</a></th>
+        </tr>
+    </table>
+
+    <div id="contenu">
+
+        <!-- ACCUEIL -->
+        <div id="accueil" class="section visible">
+            <h1>Bienvenue dans mon univers mode</h1>
+            <p>Découvre les défilés, les actus, les tendances futures et mes marques préférées de 2026.</p>
+        </div>
+
+        <!-- DEFILÉS -->
+        <div id="defiles" class="section">
+            <h1>Défilés récents</h1>
+
+            <h2>✨ Paris Fashion Week</h2>
+            <p>Des silhouettes futuristes et un retour du glamour.</p>
+			<h3><li><a href="https://www.fhcm.paris/fr/paris-fashion-week/calendar"> calendrier fashion week paris 2026 </a> </li></h3>
+
+            <h2>🌹 Milan Fashion Week</h2>
+            <p>Gucci surprend avec une collection inspirée des années 70.</p>
+			<h3><li><a href="https://www.marieclaire.com/fashion/live/gucci-fall-2026-fashion-show-demna-review/"> revus du defilet gucci 2026 </a> </li></h3>
+
+            <h2>🔥 New York Fashion Week</h2>
+            <p>Le streetwear revisité avec une touche de luxe.</p>
+			<h3><li><a href="https://runway7fashion.com/new-york-fashion-week-2026-schedule-overview/"> programme de New York fashion week 2026 </a> </li></h3>
+        </div>
+
+        <!-- ACTUS -->
+        <div id="actus" class="section">
+            <h1>Actualités collaboration 2026 </h1>
+
+            <h2>👜 Bape x Adidas</h2>
+            <p>Une collaboration très attendue mêlant luxe et sport.</p>
+			<h3><li><a href="https://eu.bape.com/fr/collections/adidas-x-bape%C2%AE-soccer-collection"> une capsule pour la Coupe du Monde 2026,mettant en avant la tendance footballcore </a> </li></h3>
+
+            <h2>♻️ Castorama x Maison paloma </h2>
+            <p>collaboration inattendus mais tres design.</p>
+			<h3><li><a href="https://www.castorama.fr/decoration-interieure/collaboration-castorama-x-maison-paloma-luminaire/cat_id_0008351.cat"> la collab exclusive de castorama </a> </li></h3>
+
+            <h2>💄 Mango x Victoria Beckham</h2>
+            <p> Mango compte bien celebrer son 40eme anniversaire.</p>
+			<h3><li><a href="https://www.vogue.fr/article/mango-victoria-beckham-collaboration-mode-2024"> les pieces  tendances a avoir de cette collaboration </a> </li></h3>
+        </div>
+
+        <!-- TENDANCES 2026 -->
+        <div id="tendances" class="section">
+            <h1>Tendances mode 2026</h1>
+
+            <ul>
+              <h3> <li> Roses et rouge </li></h3> <img src="image.png" height="30%" width="30%">
+             <h3> <li> Le cuir </li> </h3> <img src="AAA.webp" height="30%" width="30%">
+             <h3> <li> Le blanc et la transparence </li> </h3> <img src="Blanc.webp" height="30%" width="30%">
+             <h3><li> Le court </li></h3> <img src="micro.webp" height="30%" width="30%">
+             <h3> <li> les nuisettes </li> </h3> <img src="robe.webp" height="30%" width="30%">
+            </ul>
+        </div>
+
+        <!-- MARQUES -->
+        <div id="marques" class="section">
+            <h1>Mes marques coup de cœur</h1>
+
+            <p class="marque">💎 Chanel – intemporelle et élégante</p>
+			<img src="chanel.webp" height="30%" width="30%">
+			<h3><li><a href="https://www.chanel.com/fr/"> site officiel </a> </li></h3>
+            <p class="marque">🔥 Balenciaga – audacieuse et moderne</p>
+			<img src="balenciaga.jpg" height="30%" width="30%">
+			<h3><li><a href="https://www.balenciaga.com/fr-fr?ad=RSA&utm_source=bing&utm_source_platform=SA360&utm_medium=cpc&utm_campaign=FR%7CFR%7CSRC%7CBrand%7CBrand%7CU%7CCore&utm_id=331606468&&msclkid=cecaaf6d21b717de7e31c6ce49c4db01&utm_source=bing&utm_medium=cpc&utm_campaign=FR%7CFR%7CSRC%7CBrand%7CBrand%7CU%7CCore&utm_term=balenciaga%20site&utm_content=FR%7CFR%7CBrand%7CeComm%7CExact&gclid=cecaaf6d21b717de7e31c6ce49c4db01&gclsrc=3p.ds&gad_source=7&gad_campaignid=16778219266"> site officiel </a> </li></h3>
+            <p class="marque">🌸 Dior – romantique et raffinée</p>
+			<img src="dior.webp" height="30%" width="30%">
+			<h3><li><a href="www.dior.com/fr_fr/fashion/boutiques-dior?wiz_campaign=OD_OTH_FRA_AO_OTH_STORE_OGOING_AW_TXT_MSA_CRD_FRA_EUR_EXTM_BRA&wiz_source=bing&wiz_medium=search_cpc&wiz_term=OneDior-Store&wiz_content=dior+online&loopcd=SEb%257Cc%257Cs%257Cdior+online%257C74492071207531%257Ce&msclkid=0f0db74e26631cc1b758deed4fcf2731&utm_source=bing&utm_medium=cpc&utm_campaign=OD_OTH_FRA_AO_OTH_STORE_OGOING_AW_TXT_MSA_CRD_FRA_EUR_EXTM_BRA&utm_term=dior+online&utm_content=OneDior-Store"> site officiel </a> </li></h3>
+            <p class="marque">🖤 Yves Saint Laurent – chic et iconique</p>
+			<img src="yves.jpg" height="30%" width="30%">
+			<h3><li><a href="https://www.ysl.com/fr-fr?utm_source=bing&utm_source_platform=SA360&utm_medium=cpc&utm_campaign=FR%7CFR%7CSRC%7CBrand%7CBrand%7CU%7CCore&utm_id=331612208&&msclkid=0be83be68730165596a05245ed7fd3f0&utm_source=bing&utm_medium=cpc&utm_campaign=FR%7CFR%7CSRC%7CBrand%7CBrand%7CU%7CCore&utm_term=ysl%20france&utm_content=FR%7CFR%7CBrand%7CCore%7CU%7CGeo&gclid=0be83be68730165596a05245ed7fd3f0&gclsrc=3p.ds&gad_source=7&gad_campaignid=16786918214"> site officiel </a> </li></h3>
+            <p class="marque">✨ Jacquemus – minimaliste et solaire</p>
+			<img src="mus.webp" height="30%" width="30%">
+			<h3><li><a href="https://www.jacquemus.com/fr_fr"> site officiel </a> </li></h3>
+        </div>
+
+    </div>
+
+</body>
+
+</html>
+
+
